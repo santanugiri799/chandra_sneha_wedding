@@ -756,38 +756,125 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
        8. BACKGROUND SHEHNAI MUSIC
+       Strategy (the only one browsers allow):
+         a) try normal autoplay with sound
+         b) if blocked, start MUTED (always allowed), then unmute on the
+            visitor's first tap / click / key press
        ========================================================================== */
     const audioBtn = document.getElementById('audio-toggle');
     const bgMusic = new Audio('assets/audio/shehnai.mp3');
     bgMusic.loop = true;
     bgMusic.preload = 'auto';
-    bgMusic.volume = 0.6;
 
-    function setAudioUI(playing) {
-        if (!audioBtn) return;
-        audioBtn.classList.toggle('playing', playing);
-        audioBtn.setAttribute('aria-pressed', String(playing));
+    const TARGET_VOLUME = 0.6;
+    let userPaused = false;   // visitor switched the music off themselves
+    let fadeTimer = null;
+    let hintShown = false;
+
+    function fadeTo(volume, duration = 1500) {
+        clearInterval(fadeTimer);
+        const steps = 30;
+        const start = bgMusic.volume;
+        let i = 0;
+        fadeTimer = setInterval(() => {
+            i++;
+            bgMusic.volume = Math.min(1, Math.max(0, start + (volume - start) * (i / steps)));
+            if (i >= steps) clearInterval(fadeTimer);
+        }, duration / steps);
     }
 
+    // Button shows "playing" only when sound is really audible
+    function refreshUI() {
+        if (!audioBtn) return;
+        const audible = !bgMusic.paused && !bgMusic.muted;
+        audioBtn.classList.toggle('playing', audible);
+        audioBtn.setAttribute('aria-pressed', String(audible));
+    }
+
+    // Unmute (and start if needed) with a gentle fade-in. Must run inside a user gesture.
+    function playWithSound() {
+        bgMusic.muted = false;
+        bgMusic.volume = 0;
+        return bgMusic.play()
+            .then(() => { fadeTo(TARGET_VOLUME); refreshUI(); return true; })
+            .catch(() => false);
+    }
+
+    function showTapHint() {
+        if (hintShown) return;
+        hintShown = true;
+        setTimeout(() => {
+            if (bgMusic.muted || bgMusic.paused) showToast('🎶 শানাই শুনতে স্ক্রিনে একবার ট্যাপ করুন');
+        }, 1200);
+    }
+
+    // First real interaction anywhere on the page -> turn the sound on
+    function armUnlock() {
+        const events = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+        const cleanup = () => events.forEach(ev => document.removeEventListener(ev, handler, true));
+
+        function handler(e) {
+            if (userPaused) return cleanup();
+            if (audioBtn && audioBtn.contains(e.target)) return cleanup(); // button has its own handler
+            playWithSound().then(ok => { if (ok) cleanup(); });
+        }
+
+        events.forEach(ev => document.addEventListener(ev, handler, true));
+        showTapHint();
+    }
+
+    function tryAutoplay() {
+        // a) with sound (works if the browser/site allows it)
+        bgMusic.muted = false;
+        bgMusic.volume = 0;
+        bgMusic.play()
+            .then(() => { fadeTo(TARGET_VOLUME); refreshUI(); })
+            .catch(() => {
+                // b) blocked -> start silently, unmute on first interaction
+                bgMusic.muted = true;
+                bgMusic.volume = TARGET_VOLUME;
+                bgMusic.play().catch(() => { /* still blocked: first interaction will start it */ });
+                armUnlock();
+            });
+    }
+
+    // Music button: play with sound / pause
     if (audioBtn) {
         audioBtn.addEventListener('click', () => {
-            if (bgMusic.paused) {
-                bgMusic.play().then(() => {
-                    setAudioUI(true);
-                    showToast('শানাই বাজছে 🎶');
-                }).catch(() => {
-                    setAudioUI(false);
-                    showToast('অডিও চালানো যায়নি');
-                });
-            } else {
+            const audible = !bgMusic.paused && !bgMusic.muted;
+            if (audible) {
+                userPaused = true;
                 bgMusic.pause();
-                setAudioUI(false);
                 showToast('সুর বন্ধ করা হয়েছে');
+            } else {
+                userPaused = false;
+                playWithSound().then(ok => showToast(ok ? 'শানাই বাজছে 🎶' : 'অডিও চালানো যায়নি'));
             }
         });
     }
-    bgMusic.addEventListener('pause', () => setAudioUI(false));
-    bgMusic.addEventListener('play', () => setAudioUI(true));
+
+    ['play', 'pause', 'volumechange'].forEach(ev => bgMusic.addEventListener(ev, refreshUI));
+
+    // Helpful message if the file path is wrong
+    bgMusic.addEventListener('error', () => {
+        console.error('Audio failed to load: assets/audio/shehnai.mp3 (check the file name/path)');
+        showToast('অডিও ফাইল পাওয়া যায়নি');
+    });
+
+    // Pause when the tab is hidden, resume when it returns (unless the visitor turned it off)
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                bgMusic.dataset.resume = '1';
+            }
+        } else if (bgMusic.dataset.resume === '1' && !userPaused) {
+            bgMusic.dataset.resume = '';
+            bgMusic.play().catch(() => {});
+        }
+    });
+
+    tryAutoplay();
 
     /* ==========================================================================
        9. SHARING LINKS
