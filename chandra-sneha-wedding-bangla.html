@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7A1C1C">
+    <title>চন্দ্র ও স্নেহা — শুভ বিবাহোৎসব</title>
+    <meta name="description" content="চন্দ্র ও স্নেহার শুভ বিবাহ অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ। গাত্রহরিদ্রা, শুভ বিবাহ ও প্রীতিভোজে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করুন।">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- Small additions for the new events banner (move into styles.css if you like) -->
+    <style>
+        .events-date-banner {
+            max-width: 860px;
+            margin: 0 auto 2.5rem;
+            padding: 1.4rem 1.6rem;
+            text-align: center;
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: inset 0 0 0 4px rgba(212, 175, 55, 0.12);
+        }
+        .events-date-banner .banner-date {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #7A1C1C;
+            margin: 0 0 .6rem;
+        }
+        .events-date-banner .banner-venue {
+            margin: 0;
+            line-height: 1.7;
+        }
+        .events-date-banner .banner-venue i {
+            color: #7A1C1C;
+            margin-right: .35rem;
+        }
+        .events-date-banner .banner-venue strong {
+            color: #7A1C1C;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-backdrop">
+                <img src="assets/images/hero-bg.jpg" alt="বিবাহ মণ্ডপের সাজসজ্জা" class="hero-bg-img">
+                <div class="hero-overlay"></div>
+                <div class="hero-radial-glow" aria-hidden="true"></div>
+                <!-- Interactive Falling Flowers Canvas (marigold, rose, jasmine, lotus, tuberose) -->
+                <canvas id="hero-petals-canvas" class="hero-petals-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="hero-content reveal fade-up">
+                <!-- Auspicious Sacred Shloka -->
+                <div class="auspicious-invoc">
+                    <span class="sacred-om">ॐ</span>
+                    <span class="sacred-text">॥ শ্রী গণেশায় নমঃ ॥</span>
+                    <span class="sacred-om">ॐ</span>
+                </div>
+
+                <!-- Festive Subtitle Badge -->
+                <div class="header-script-badge">
+                    <span class="line left-line"></span>
+                    <span class="badge-text"><i class="fa-solid fa-star"></i> শুভ বিবাহোৎসব <i class="fa-solid fa-star"></i></span>
+                    <span class="line right-line"></span>
+                </div>
+                <p class="hero-tagline">আমাদের শুভ বিবাহের আনন্দঘন আয়োজনে আপনাকে জানাই আন্তরিক আমন্ত্রণ</p>
+
+                <div class="hero-card-frame" id="hero-card">
+                    <!-- Ornate Traditional Kolam SVG Corners -->
+                    <div class="kolam-corner top-left">
+                        <svg class="kolam-corner-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 60V18C4 10.27 10.27 4 18 4H60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M12 60V22C12 16.48 16.48 12 22 12H60" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+                            <circle cx="34" cy="18" r="3" fill="currentColor"/>
+                            <circle cx="18" cy="34" r="3" fill="currentColor"/>
+                            <path d="M8 34C18 34 34 18 34 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="6" cy="60" r="2.5" fill="currentColor"/>
+                            <circle cx="60" cy="6" r="2.5" fill="currentColor"/>
+                            <path d="M4 4L18 18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="kolam-corner top-right">
+                        <svg class="kolam-corner-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 60V18C4 10.27 10.27 4 18 4H60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M12 60V22C12 16.48 16.48 12 22 12H60" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+                            <circle cx="34" cy="18" r="3" fill="currentColor"/>
+                            <circle cx="18" cy="34" r="3" fill="currentColor"/>
+                            <path d="M8 34C18 34 34 18 34 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="6" cy="60" r="2.5" fill="currentColor"/>
+                            <circle cx="60" cy="6" r="2.5" fill="currentColor"/>
+                            <path d="M4 4L18 18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="kolam-corner bottom-left">
+                        <svg class="kolam-corner-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 60V18C4 10.27 10.27 4 18 4H60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M12 60V22C12 16.48 16.48 12 22 12H60" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+                            <circle cx="34" cy="18" r="3" fill="currentColor"/>
+                            <circle cx="18" cy="34" r="3" fill="currentColor"/>
+                            <path d="M8 34C18 34 34 18 34 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="6" cy="60" r="2.5" fill="currentColor"/>
+                            <circle cx="60" cy="6" r="2.5" fill="currentColor"/>
+                            <path d="M4 4L18 18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="kolam-corner bottom-right">
+                        <svg class="kolam-corner-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 60V18C4 10.27 10.27 4 18 4H60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M12 60V22C12 16.48 16.48 12 22 12H60" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+                            <circle cx="34" cy="18" r="3" fill="currentColor"/>
+                            <circle cx="18" cy="34" r="3" fill="currentColor"/>
+                            <path d="M8 34C18 34 34 18 34 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="6" cy="60" r="2.5" fill="currentColor"/>
+                            <circle cx="60" cy="6" r="2.5" fill="currentColor"/>
+                            <path d="M4 4L18 18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Inner Delicate Gold Border -->
+                    <div class="card-inner-border"></div>
+
+                    <!-- Auspicious Toran Garland Accent -->
+                    <div class="card-toran-header" aria-hidden="true">
+                        <div class="toran-garland">
+                            <span class="leaf-motif">🌿</span>
+                            <span class="flower-dot marigold"></span>
+                            <span class="flower-dot jasmine"></span>
+                            <span class="flower-dot rose"></span>
+                            <div class="toran-center-pendant">
+                                <i class="fa-solid fa-dharmachakra"></i>
+                            </div>
+                            <span class="flower-dot rose"></span>
+                            <span class="flower-dot jasmine"></span>
+                            <span class="flower-dot marigold"></span>
+                            <span class="leaf-motif flip">🌿</span>
+                        </div>
+                    </div>
+
+                    <!-- Couple Portrait Stage with Rotating Celestial Mandala Halo -->
+                    <div class="hero-portrait-stage">
+                        <div class="mandala-halo" aria-hidden="true">
+                            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="200" cy="200" r="190" stroke="url(#goldGradient)" stroke-width="1.5" stroke-dasharray="4 6"/>
+                                <circle cx="200" cy="200" r="168" stroke="url(#goldGradient)" stroke-width="1"/>
+                                <circle cx="200" cy="200" r="144" stroke="url(#goldGradient)" stroke-width="1.5" stroke-dasharray="2 4"/>
+                                <g stroke="url(#goldGradient)" stroke-width="1.2" opacity="0.85">
+                                    <path d="M200 10 L200 45 M200 355 L200 390 M10 200 L45 200 M355 200 L390 200"/>
+                                    <path d="M66 66 L91 91 M309 309 L334 334 M66 334 L91 309 M309 91 L334 66"/>
+                                    <path d="M127 25 L138 58 M262 342 L273 375 M25 127 L58 138 M342 262 L375 273"/>
+                                    <path d="M273 25 L262 58 M138 342 L127 375 M375 127 L342 138 M25 262 L58 273"/>
+                                </g>
+                                <g stroke="url(#goldGradient)" stroke-width="1" opacity="0.65">
+                                    <circle cx="200" cy="65" r="14"/>
+                                    <circle cx="200" cy="335" r="14"/>
+                                    <circle cx="65" cy="200" r="14"/>
+                                    <circle cx="335" cy="200" r="14"/>
+                                    <circle cx="105" cy="105" r="14"/>
+                                    <circle cx="295" cy="295" r="14"/>
+                                    <circle cx="105" cy="295" r="14"/>
+                                    <circle cx="295" cy="105" r="14"/>
+                                </g>
+                                <defs>
+                                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#B8860B" stop-opacity="0.8"/>
+                                        <stop offset="50%" stop-color="#FFD700" stop-opacity="1"/>
+                                        <stop offset="100%" stop-color="#B8860B" stop-opacity="0.8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Bride & Groom Floating Badges -->
+                        <div class="couple-tag tag-bride">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>কনে • স্নেহা</span>
+                        </div>
+
+                        <div class="hero-couple-img-wrapper">
+                            <img src="assets/images/bride.png" alt="চন্দ্র ও স্নেহা — বর-কনে" class="hero-couple-img">
+                            <div class="img-gold-border"></div>
+                            <div class="img-inner-shimmer"></div>
+                        </div>
+
+                        <div class="couple-tag tag-groom">
+                            <i class="fa-solid fa-gem"></i>
+                            <span>বর • চন্দ্র</span>
+                        </div>
+                    </div>
+
+                    <!-- Auspicious Sacred Garland Knot Divider -->
+                    <div class="sacred-garland-knot" aria-hidden="true">
+                        <span class="garland-chain left"></span>
+                        <div class="knot-center">
+                            <span class="fl-dot marigold"></span>
+                            <span class="fl-dot jasmine"></span>
+                            <i class="fa-solid fa-heart pulse"></i>
+                            <span class="fl-dot jasmine"></span>
+                            <span class="fl-dot marigold"></span>
+                        </div>
+                        <span class="garland-chain right"></span>
+                    </div>
+
+                    <!-- Couple Names with Metallic Gold Foil Finish -->
+                    <h1 class="couple-names">
+                        <span class="name-part">চন্দ্র</span>
+                        <span class="ampersand-wrap"><span class="ampersand">&amp;</span></span>
+                        <span class="name-part">স্নেহা</span>
+                    </h1>
+
+                    <p class="parents-line">দুই পরিবারের আশীর্বাদে</p>
+                    <p class="wedding-invitation-text">দুটি হৃদয়ের শুভ মিলনের এই পবিত্র লগ্নে আপনার উপস্থিতি একান্ত কাম্য</p>
+
+                    <!-- Venue Quick Link with Pulse Location Pin -->
+                    <a href="#location" class="venue-city-pill" title="অনুষ্ঠানস্থল ও পথনির্দেশ দেখুন">
+                        <span class="pin-wrapper"><i class="fa-solid fa-location-dot venue-pin pulse"></i></span>
+                        <span class="venue-text">দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর, পশ্চিমবঙ্গ, ৭২১৪২৭</span>
+                        <i class="fa-solid fa-arrow-right venue-arrow"></i>
+                    </a>
+
+                    <!-- Action Buttons -->
+                    <div class="hero-cta-buttons">
+                        <a href="#rsvp" class="btn btn-primary btn-hero-rsvp">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>সবিনয়ে উপস্থিতি জানান</span>
+                            <span class="btn-shimmer"></span>
+                        </a>
+                        <a href="#events" class="btn btn-secondary btn-hero-schedule">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>বিবাহের সূচি</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Scroll Down Indicator -->
+                <a href="#countdown" class="scroll-down-indicator" aria-label="কাউন্টডাউন টাইমারে যান">
+                    <span class="scroll-label">শুভক্ষণ আসন্ন</span>
+                    <div class="scroll-mouse-anim">
+                        <span class="mouse-wheel"></span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down bounce"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN TIMER SECTION
+             data-wedding-date is read by script.js (single source of truth).
+             বিবাহ লগ্ন রাত ১:২৮ — বৃহস্পতিবার ২৮ জানুয়ারির রাত = ঘড়ির হিসাবে ২৯ জানুয়ারি ০১:২৮ -->
+        <section class="countdown-section" id="countdown" data-wedding-date="2027-01-29T01:28:00+05:30">
+            <div class="countdown-bg-ornament" aria-hidden="true"></div>
+
+            <div class="container text-center reveal fade-up">
+                <div class="countdown-auspicious-badge">
+                    <span class="badge-om">ॐ</span>
+                    <span class="badge-text">শুভ লগ্ন • শুভ বিবাহ</span>
+                    <span class="badge-om">ॐ</span>
+                </div>
+
+                <div class="section-subtitle-script">শুভক্ষণ আসন্ন</div>
+                <h2 class="section-title">শুভ বিবাহের শুভক্ষণ সমাগত</h2>
+                <div class="kolam-divider">
+                    <span class="kolam-line"></span>
+                    <span class="dot"></span>
+                    <span class="diamond">❖</span>
+                    <span class="dot"></span>
+                    <span class="kolam-line right"></span>
+                </div>
+
+                <p class="countdown-lead-quote">
+                    "নহবতের সুরে আর শাঁখের ধ্বনিতে যখন চারদিক মুখরিত, তখন আমাদের হৃদয় শুভ লগ্নের অপেক্ষায় গুনছে প্রতিটি মুহূর্ত।"
+                </p>
+
+                <!-- Premium Royal Countdown Grid -->
+                <div class="timer-grid" id="timer">
+                    <div class="timer-card">
+                        <div class="timer-card-inner">
+                            <span class="timer-corner top-left"></span>
+                            <span class="timer-corner top-right"></span>
+                            <div class="timer-number-wrapper">
+                                <span class="timer-number" id="days">০০০</span>
+                            </div>
+                            <span class="timer-label">দিন</span>
+                            <span class="timer-sublabel">দিন</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-colon-wrapper" aria-hidden="true">
+                        <span class="colon-dot"></span>
+                        <span class="colon-gem">❖</span>
+                        <span class="colon-dot"></span>
+                    </div>
+
+                    <div class="timer-card">
+                        <div class="timer-card-inner">
+                            <span class="timer-corner top-left"></span>
+                            <span class="timer-corner top-right"></span>
+                            <div class="timer-number-wrapper">
+                                <span class="timer-number" id="hours">০০</span>
+                            </div>
+                            <span class="timer-label">ঘণ্টা</span>
+                            <span class="timer-sublabel">ঘণ্টা</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-colon-wrapper" aria-hidden="true">
+                        <span class="colon-dot"></span>
+                        <span class="colon-gem">❖</span>
+                        <span class="colon-dot"></span>
+                    </div>
+
+                    <div class="timer-card">
+                        <div class="timer-card-inner">
+                            <span class="timer-corner top-left"></span>
+                            <span class="timer-corner top-right"></span>
+                            <div class="timer-number-wrapper">
+                                <span class="timer-number" id="minutes">০০</span>
+                            </div>
+                            <span class="timer-label">মিনিট</span>
+                            <span class="timer-sublabel">মিনিট</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-colon-wrapper" aria-hidden="true">
+                        <span class="colon-dot"></span>
+                        <span class="colon-gem">❖</span>
+                        <span class="colon-dot"></span>
+                    </div>
+
+                    <div class="timer-card timer-card-seconds">
+                        <div class="timer-card-inner">
+                            <span class="timer-corner top-left"></span>
+                            <span class="timer-corner top-right"></span>
+                            <div class="timer-number-wrapper">
+                                <span class="timer-number" id="seconds">০০</span>
+                                <span class="seconds-pulse-beacon" title="সরাসরি গণনা"></span>
+                            </div>
+                            <span class="timer-label">সেকেন্ড</span>
+                            <span class="timer-sublabel">সেকেন্ড</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grand Date, Panchang & Lagna Card with Glowing Brass Diyas -->
+                <div class="wedding-date-card countdown-date-card">
+                    <div class="brass-diya diya-left" aria-hidden="true">
+                        <div class="diya-flame-wrapper">
+                            <span class="flame-glow"></span>
+                            <span class="flame-core"></span>
+                        </div>
+                        <div class="diya-bowl"></div>
+                        <div class="diya-stand"></div>
+                    </div>
+
+                    <div class="date-card-details">
+                        <div class="date-primary">
+                            <i class="fa-solid fa-calendar-check cal-icon"></i>
+                            <span>বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭</span>
+                        </div>
+                        <div class="muhurtham-badge-row">
+                            <span class="muhurtham-dot"></span>
+                            <span class="muhurtham-text">বিবাহ লগ্ন: রাত্রি ০১.২৮ মিঃ গতে ০৫.২৮ মিঃ এর মধ্যে</span>
+                            <span class="muhurtham-dot"></span>
+                        </div>
+
+                        <!-- Panchang Badges -->
+                        <div class="panchang-pills-row">
+                            <span class="panchang-pill"><i class="fa-solid fa-star"></i> শুভ বিবাহ</span>
+                            <span class="panchang-divider">•</span>
+                            <span class="panchang-pill"><i class="fa-solid fa-sun"></i> ১৩ই মাঘ ১৪৩৩</span>
+                            <span class="panchang-divider">•</span>
+                            <span class="panchang-pill"><i class="fa-solid fa-ring"></i> শুভ পরিণয়</span>
+                        </div>
+
+                        <!-- Venue Pill Snippet -->
+                        <div class="muhurtham-venue-tag">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর, পশ্চিমবঙ্গ, ৭২১৪২৭</span>
+                        </div>
+                    </div>
+
+                    <div class="brass-diya diya-right" aria-hidden="true">
+                        <div class="diya-flame-wrapper">
+                            <span class="flame-glow"></span>
+                            <span class="flame-core"></span>
+                        </div>
+                        <div class="diya-bowl"></div>
+                        <div class="diya-stand"></div>
+                    </div>
+                </div>
+
+                <!-- Festive Action & Reminder Buttons -->
+                <div class="countdown-action-buttons">
+                    <a href="#events" class="countdown-btn countdown-btn-primary">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>অনুষ্ঠানসূচি দেখুন</span>
+                    </a>
+                </div>
+
+                <p class="countdown-footer-text">
+                    <i class="fa-solid fa-heart heart-beat"></i> আমাদের পবিত্র দিনে আপনার স্নেহময় উপস্থিতি ও আশীর্বাদ প্রার্থনা করি! <i class="fa-solid fa-heart heart-beat"></i>
+                </p>
+            </div>
+        </section>
+
+        <!-- OUR STORY SECTION -->
+        <section class="story-section" id="story">
+            <div class="container">
+                <div class="section-header text-center reveal fade-up">
+                    <div class="section-subtitle-script">আমাদের যাত্রা</div>
+                    <h2 class="section-title">আমাদের গল্প</h2>
+                    <div class="kolam-divider">
+                        <span class="dot"></span>
+                        <span class="diamond">❖</span>
+                        <span class="dot"></span>
+                    </div>
+                    <p class="story-quote">“দুটি জীবন, দুটি মন—ভালোবাসা ও বিশ্বাসের বন্ধনে আজ থেকে একসঙ্গে পথচলার অঙ্গীকার।”</p>
+                </div>
+
+                <div class="story-grid">
+                    <div class="story-card reveal slide-right">
+                        <div class="story-img-frame">
+                            <img src="assets/images/First Meeting.png" alt="চন্দ্র ও স্নেহার প্রথম পরিচয়ের স্মৃতি">
+                            <div class="story-date-tag">প্রথম পরিচয়</div>
+                        </div>
+                        <div class="story-content">
+                            <h3>প্রথম পরিচয়ের মুহূর্ত</h3>
+                            <p class="story-period">একটি সুন্দর সূচনা</p>
+                            <p>একটি সাধারণ পরিচয় থেকেই ধীরে ধীরে গড়ে ওঠে আন্তরিকতা, পারস্পরিক শ্রদ্ধা ও ভালোবাসা। কথায় কথায় তাঁরা আবিষ্কার করেন, জীবনের স্বপ্ন ও মূল্যবোধে তাঁদের কত মিল।</p>
+                        </div>
+                    </div>
+                    <div class="story-card reveal slide-left">
+                        <div class="story-img-frame">
+                            <img src="assets/images/propose.png" alt="চন্দ্র ও স্নেহার একসঙ্গে পথচলার অঙ্গীকার">
+                            <div class="story-date-tag">নতুন অঙ্গীকার</div>
+                        </div>
+                        <div class="story-content">
+                            <h3>একসঙ্গে পথচলার প্রতিশ্রুতি</h3>
+                            <p class="story-period">দুই পরিবারের সম্মতিতে</p>
+                            <p>সময়ের সঙ্গে তাঁদের সম্পর্ক আরও দৃঢ় হয়েছে। দুই পরিবারের স্নেহ, সম্মতি ও আশীর্বাদে তাঁরা আজ বিবাহবন্ধনে আবদ্ধ হয়ে নতুন জীবনের পথে এগিয়ে চলেছেন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING EVENTS SCHEDULE SECTION -->
+        <section class="events-section" id="events">
+            <div class="container">
+                <div class="section-header text-center reveal fade-up">
+                    <div class="section-subtitle-script">উৎসবের সময়সূচি</div>
+                    <h2 class="section-title">আমাদের বিবাহ ও অনুষ্ঠানসমূহ</h2>
+                    <div class="kolam-divider">
+                        <span class="dot"></span>
+                        <span class="diamond">❖</span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <!-- Date & Venue banner (from the invitation card) -->
+                <div class="events-date-banner reveal fade-up">
+                    <p class="banner-date">শুভ বিবাহ - ১৩ই মাঘ ১৪৩৩ (ইং- ২৮শে জানুয়ারী ২০২৭) বৃহস্পতিবার।</p>
+                    <p class="banner-venue">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <strong>বিবাহ বাসর-</strong>দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর।
+                    </p>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-card reveal slide-right">
+                        <div class="event-time-badge">
+                            <span class="event-date">বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭</span>
+                            <span class="event-hour">সকাল ১০.৪৩ মিঃ গতে ১২.৫৬ মিঃ এর মধ্যে</span>
+                        </div>
+                        <div class="event-icon-box"><i class="fa-solid fa-spa"></i></div>
+                        <div class="event-details">
+                            <h3>গাত্রহরিদ্রা</h3>
+                            <p class="event-type">হলুদ, আশীর্বাদ ও আনন্দের আয়োজন</p>
+                            <p class="event-location"><i class="fa-solid fa-location-dot"></i>দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর</p>
+                            <p class="event-desc">হলুদের শুভ পরশ, আত্মীয়স্বজনের আশীর্বাদ, হাসি-আনন্দ ও মঙ্গলকামনায় সাজবে এই বিশেষ আয়োজন।</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card reveal slide-left">
+                        <div class="event-time-badge">
+                            <span class="event-date">বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭</span>
+                            <span class="event-hour">রাত্রি ৮ ঘটিকায়</span>
+                        </div>
+                        <div class="event-icon-box"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <div class="event-details">
+                            <h3>প্রীতিভোজ</h3>
+                            <p class="event-type">নবদম্পতিকে শুভেচ্ছা ও আপ্যায়ন</p>
+                            <p class="event-location"><i class="fa-solid fa-location-dot"></i>দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর</p>
+                            <p class="event-desc">আত্মীয়-স্বজন ও প্রিয়জনদের সান্নিধ্যে নবদম্পতিকে আশীর্বাদ জানানো এবং একসঙ্গে আনন্দভোজে অংশ নেওয়ার আন্তরিক আমন্ত্রণ রইল।</p>
+                        </div>
+                    </div>
+                    <div class="timeline-card highlight-event reveal slide-right">
+                        <div class="event-time-badge muhurtham-badge">
+                            <span class="event-date">১৩ই মাঘ ১৪৩৩ • বৃহস্পতিবার (রাত্রি)</span>
+                            <span class="event-hour">রাত্রি ০১.২৮ মিঃ গতে ০৫.২৮ মিঃ এর মধ্যে</span>
+                        </div>
+                        <div class="event-icon-box"><i class="fa-solid fa-om"></i></div>
+                        <div class="event-details">
+                            <div class="auspicious-tag"><i class="fa-solid fa-star"></i> শুভ লগ্ন</div>
+                            <h3>বিবাহ লগ্ন</h3>
+                            <p class="event-type">বাঙালি হিন্দু বিবাহের পবিত্র আচার</p>
+                            <p class="event-location"><i class="fa-solid fa-location-dot"></i> বিবাহ বাসর: দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর</p>
+                            <p class="event-desc">শঙ্খধ্বনি ও উলুধ্বনির মঙ্গলময় আবহে শুভদৃষ্টি, মালাবদল, সম্প্রদান, অগ্নিসাক্ষী ও সিঁদুরদানের মধ্য দিয়ে সম্পন্ন হবে বিবাহের পবিত্র অনুষ্ঠান।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIGHTBOX MODAL -->
+        <div class="lightbox-modal" id="lightbox">
+            <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+            <button class="lightbox-nav prev" id="lightbox-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="lightbox-content">
+                <img src="" alt="" id="lightbox-img">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+            </div>
+            <button class="lightbox-nav next" id="lightbox-next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- LOCATION & VENUE SECTION -->
+        <section class="location-section" id="location">
+            <div class="location-bg-glow" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-header text-center reveal fade-up">
+                    <div class="section-subtitle-script">শুভ স্থান</div>
+                    <h2 class="section-title">অনুষ্ঠানস্থল ও ঠিকানা</h2>
+                    <div class="kolam-divider">
+                        <span class="dot"></span>
+                        <span class="diamond">❖</span>
+                        <span class="dot"></span>
+                    </div>
+                    <p class="location-subtitle"> দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর, পশ্চিমবঙ্গ, ৭২১৪২৭ — আপনাকে সাদর আমন্ত্রণ জানাই।</p>
+                </div>
+
+                <div class="location-grid reveal fade-up">
+                    <!-- Map Card Wrapper -->
+                    <div class="map-card-wrapper">
+                        <div class="map-topbar">
+                            <div class="map-live-status">
+                                <span class="map-pulse-dot"></span>
+                                <span class="map-status-text">সরাসরি অনুষ্ঠানস্থলের মানচিত্র</span>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Deulbar+Marishda+Purba+Medinipur+West+Bengal+721427" target="_blank" rel="noopener" class="map-coordinates-link" title="গুগল ম্যাপে খুলুন">
+                                <i class="fa-solid fa-location-crosshairs"></i> মারিশদা, পূর্ব মেদিনীপুর
+                            </a>
+                        </div>
+
+                        <!-- Embedded Google Map -->
+                        <div class="map-container">
+                            <iframe
+                                title="বিবাহের স্থান মানচিত্র — দেউলবাড়, মারিশদা, পূর্ব মেদিনীপুর"
+                                src="https://maps.google.com/maps?q=Deulbar%2C%20Marishda%2C%20Purba%20Medinipur%2C%20West%20Bengal%20721427&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                                width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+
+                        <div class="map-footer-guide">
+                            <div class="landmarks-header"><i class="fa-solid fa-route"></i><span>যাত্রাপথের নির্দেশনা</span></div>
+                            <p>মানচিত্রে অনুষ্ঠানস্থল দেখুন। যাত্রার আগে ঠিকানা ও পথনির্দেশ যাচাই করে নেবেন।</p>
+                            <div class="venue-hospitality-note"><i class="fa-solid fa-hand-holding-heart"></i><span>অনুষ্ঠানসংক্রান্ত অতিরিক্ত তথ্যের জন্য পরিবারের সঙ্গে যোগাযোগ করুন।</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP FORM SECTION -->
+        <section class="rsvp-section" id="rsvp">
+            <div class="container">
+                <div class="rsvp-card-container reveal fade-up">
+                    <div class="rsvp-header text-center">
+                        <div class="section-subtitle-script">অনুগ্রহ করে</div>
+                        <h2 class="rsvp-main-title">উপস্থিতি জানান</h2>
+                        <div class="by-date-badge">অনুগ্রহ করে যথাসময়ে</div>
+                        <p class="rsvp-intro-text">নিচের ছকটি পূরণ করে কোন কোন অনুষ্ঠানে উপস্থিত থাকবেন তা জানিয়ে দিন।</p>
+                    </div>
+
+                    <form class="rsvp-form" id="wedding-rsvp-form">
+                        <div class="form-group">
+                            <label for="fullName">নাম <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>আপনি কি উপস্থিত থাকবেন? <span class="required">*</span></label>
+                            <div class="radio-options">
+                                <label class="radio-card">
+                                    <input type="radio" name="attendance" value="উপস্থিত থাকব" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">হ্যাঁ, অবশ্যই উপস্থিত থাকব</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="attendance" value="উপস্থিত থাকতে পারব না">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">দুঃখিত, উপস্থিত থাকতে পারব না</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="songBlessing">শুভেচ্ছা ও আশীর্বাদের বাণী</label>
+                            <input type="text" id="songBlessing" name="songBlessing" placeholder="নবদম্পতির জন্য আপনার আন্তরিক শুভেচ্ছা লিখুন">
+                        </div>
+
+                        <button type="submit" class="btn btn-rsvp-submit" id="rsvp-submit-btn">
+                            <span>উপস্থিতির তথ্য পাঠান</span>
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </form>
+
+                    <div class="rsvp-thankyou-box" id="rsvp-thankyou">
+                        <i class="fa-solid fa-circle-check thankyou-icon"></i>
+                        <h3>আপনাকে অশেষ ধন্যবাদ!</h3>
+                        <p>আপনার সান্নিধ্য ও আশীর্বাদ আমাদের আনন্দকে পূর্ণতা দেবে।</p>
+                        <div class="submitted-details" id="submitted-details-summary"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WISHES & BLESSINGS WALL -->
+        <section class="wishes-section" id="wishes">
+            <div class="container">
+                <div class="section-header text-center reveal fade-up">
+                    <div class="section-subtitle-script">আশীর্বাদে ভরিয়ে দিন</div>
+                    <h2 class="section-title">শুভেচ্ছা ও আশীর্বাদের আসর</h2>
+                    <div class="kolam-divider">
+                        <span class="dot"></span>
+                        <span class="diamond">❖</span>
+                        <span class="dot"></span>
+                    </div>
+                    <p class="wishes-intro">চন্দ্র ও স্নেহার এই পবিত্র যাত্রায় আপনার আন্তরিক শুভেচ্ছা, প্রার্থনা ও আশীর্বাদের বাণী লিখে রাখুন।</p>
+
+                    <!-- Action Bar with Stats & Share Blessing Button -->
+                    <div class="wishes-action-bar">
+                        <div class="wishes-count-pill" id="wishes-count-pill">
+                            <i class="fa-solid fa-hands-praying"></i>
+                            <span id="wishes-count-text">আপনাদের আশীর্বাদের অপেক্ষায়</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-share-blessing" id="open-blessing-modal-btn">
+                            <i class="fa-solid fa-pen-fancy"></i>
+                            <span>শুভেচ্ছা লিখুন</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BLESSING MODAL POPUP -->
+        <div class="blessing-modal" id="blessing-modal" aria-hidden="true" role="dialog" aria-labelledby="blessing-modal-title">
+            <div class="blessing-modal-backdrop" id="blessing-modal-backdrop"></div>
+            <div class="blessing-modal-dialog">
+                <button type="button" class="blessing-modal-close" id="close-blessing-modal-btn" aria-label="বন্ধ করুন">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="blessing-modal-header text-center">
+                    <div class="blessing-modal-symbol">🪔</div>
+                    <div class="section-subtitle-script">ভালোবাসায় ভরিয়ে দিন</div>
+                    <h3 class="blessing-modal-title" id="blessing-modal-title">আপনার শুভেচ্ছা লিখুন</h3>
+                    <div class="kolam-divider">
+                        <span class="dot"></span>
+                        <span class="diamond">❖</span>
+                        <span class="dot"></span>
+                    </div>
+                    <p class="blessing-modal-desc">আপনার শুভ কথা, প্রার্থনা ও আন্তরিক শুভেচ্ছা এই পবিত্র মিলনকে চিরদিন আলোকিত করে রাখবে।</p>
+                </div>
+
+                <form id="wish-form" class="blessing-modal-form">
+                    <div class="form-group">
+                        <label for="wishAuthor"><i class="fa-solid fa-user"></i> আপনার নাম ও পরিচয়</label>
+                        <input type="text" id="wishAuthor" placeholder="যেমন: পরিবারের সদস্য / বন্ধু" required autocomplete="name">
+                    </div>
+
+                    <!-- Quick Pre-fill Blessing Chips -->
+                    <div class="form-group quick-chips-group">
+                        <label class="quick-chips-title"><i class="fa-solid fa-wand-magic-sparkles"></i> বার্তা লেখার অনুপ্রেরণা পেতে নিচের যেকোনো বাক্য বেছে নিন:</label>
+                        <div class="quick-blessings-chips">
+                            <button type="button" class="blessing-chip" data-text="তোমাদের দুজনের জীবন ভালোবাসায়, হাসিতে, সমৃদ্ধিতে আর চিরসাথী হয়ে ভরে উঠুক। ভগবান তোমাদের মিলনকে আশীর্বাদ করুন!">✨ চিরন্তন মঙ্গলকামনা</button>
+                            <button type="button" class="blessing-chip" data-text="চন্দ্র ও স্নেহার নবজীবন ভালোবাসা, শান্তি ও আনন্দে পরিপূর্ণ হোক। তোমাদের জন্য রইল আন্তরিক আশীর্বাদ।">🪔 সুখী দাম্পত্যের আশীর্বাদ</button>
+                            <button type="button" class="blessing-chip" data-text="তোমাদের যাত্রা যেন রসগোল্লার মতো মিষ্টি হয় আর সকালের মন্দিরের ঘণ্টার মতো উজ্জ্বল হয়। শুভ বিবাহ!">🌸 সুখ-সমৃদ্ধির কামনা</button>
+                            <button type="button" class="blessing-chip" data-text="তোমাদের বিশেষ দিনটি উদযাপন করতে পেরে ভীষণ আনন্দিত! একসঙ্গে নাচ আর অবিস্মরণীয় স্মৃতি গড়ার অপেক্ষায় আছি!">🎉 আনন্দময় জীবন</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishText"><i class="fa-solid fa-feather"></i> আপনার শুভেচ্ছা ও আশীর্বাদের বাণী</label>
+                        <textarea id="wishText" rows="4" placeholder="নবদম্পতির জন্য আপনার আন্তরিক শুভেচ্ছা ও আশীর্বাদ লিখুন..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="badge-label"><i class="fa-solid fa-tag"></i> আপনার পরিচয়</label>
+                        <div class="blessing-badge-picker">
+                            <label class="badge-option">
+                                <input type="radio" name="blessingBadge" value="পরিবারের সদস্য" checked>
+                                <span><i class="fa-solid fa-house-chimney-window"></i> পরিবারের সদস্য</span>
+                            </label>
+                            <label class="badge-option">
+                                <input type="radio" name="blessingBadge" value="বন্ধু">
+                                <span><i class="fa-solid fa-heart"></i> বন্ধু</span>
+                            </label>
+                            <label class="badge-option">
+                                <input type="radio" name="blessingBadge" value="গুরুজন">
+                                <span><i class="fa-solid fa-hands-praying"></i> গুরুজন</span>
+                            </label>
+                            <label class="badge-option">
+                                <input type="radio" name="blessingBadge" value="শুভাকাঙ্ক্ষী">
+                                <span><i class="fa-solid fa-star"></i> শুভাকাঙ্ক্ষী</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-blessing-submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>শুভেচ্ছা পাঠিয়ে দিন</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <h2 class="footer-title">চন্দ্র ও স্নেহা</h2>
+            <p class="footer-quote">"আপনাদের স্নেহ, শুভেচ্ছা ও আশীর্বাদে আমাদের নতুন পথচলা শুভ হোক।"</p>
+
+        </div>
+    </footer>
+
+    <!-- Floating Audio Toggle (bottom-right) -->
+    <button type="button" class="audio-btn" id="audio-toggle" aria-pressed="false" aria-label="উৎসবের সুর চালু/বন্ধ করুন" title="শানাই / ঐতিহ্যবাহী সুর">
+        <div class="sound-wave" id="sound-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <i class="fa-solid fa-music music-icon" aria-hidden="true"></i>
+    </button>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-notification" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">লিংক কপি হয়েছে!</span>
+    </div>
+
+    <!-- Back to Top Floating Arrow Button -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="উপরে ফিরে যান" title="উপরে">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Custom JS (countdown, flowers, calendar — all inside script.js now) -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
